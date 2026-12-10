@@ -65,3 +65,6 @@ function testletScope()
 }
 testletScope();  // Calling the function to demonstrate 'let' scope
 
+let num = 300;
+//num.toUpperCase();  // This will throw a compile-time error because 'num' is a number and does not have the method 'toUpperCase'
+

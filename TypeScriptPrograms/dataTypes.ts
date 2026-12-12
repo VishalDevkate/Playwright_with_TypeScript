@@ -22,7 +22,7 @@ console.log("isBillable: ", isBillable);
 let data: any = "hi";
 console.log("data.toUppercase(): ", data.toUpperCase());
 data = 100;
-console.log("data.toUppercase(): ", data.toUpperCase());  // This will throw a runtime error because 'data' is now a number and does not have the method 'toUpperCase'
+//console.log("data.toUppercase(): ", data.toUpperCase());  // This will throw a runtime error because 'data' is now a number and does not have the method 'toUpperCase'
 //Above problem is resolved using unknown type. The unknown type is similar to the any type, but it is safer because it requires type checking before performing operations on the variable.
 
 // 2.unknown
@@ -32,3 +32,37 @@ data1 = 100;
 //console.log("data1.toUppercase(): ", data1.toUpperCase());  // This will throw a runtime error because 'data1' is now a number and does not have the method 'toUpperCase'
 //console.log("data1.toUppercase(): ", (data1 as number).toUpperCase());  // This will throw a compile-time error because 'data1' is of type 'unknown' and does not have the method 'toUpperCase'
 
+// 3.Object
+let empObj = { name: "Harish", dept: "IT" };
+console.log("empObj: ", empObj);
+console.log("empObj.name: ", empObj.name);  
+empObj.dept = "HR";  // Allowed to change the value of existing property
+//empObj.salary = 40000;  //Error. Not allowed to add new property to the object because the object is of a specific type
+
+// 4.enum
+enum Color {
+    Red,
+    Green,
+    Blue
+};
+console.log(Color);
+let favouriteColor: Color = Color.Green; //suprisingly allowed to assign enum member to variable of type enum
+console.log("favouriteColor: ", favouriteColor);  // Output: 1
+console.log("Color[Green]: ", Color["Green"]);  // Output: 1
+console.log("Color[2]: ", Color[2]);  // Output: Blue
+console.log("Color[favouriteColor]: ", Color[favouriteColor]);  // Output: Green
+Color[1] = "Yellow";  // Allowed to change the value of existing enum member
+console.log("Color[1]: ", Color[1]);  // Output: Yellow
+console.log(Color);
+//Color[3] = "Purple";  // Error. Not allowed to add new enum member because the enum is of a specific type 
+Color.Red = 10;  // Allowed to change the value of existing enum member
+console.log("Color[10]: ", Color[10]);
+console.log(Color);
+enum fruit {
+    Apple = 1,
+    Banana
+};
+console.log(fruit[0]);  // Output: undefined because there is no enum member with value 0
+console.log(fruit[1]);  // Output: Apple
+console.log(fruit[2]);  // Output: Banana
+console.log(fruit["Apple"]);  // Output: 1

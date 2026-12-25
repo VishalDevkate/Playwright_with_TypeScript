@@ -4,6 +4,7 @@ let empName: string = "Harish";
 // empName = 2; // not allowed  to store number into string type variable
 let empDept: string = "IT";
 console.log("empName: ", empName, "empDept: ", empDept);
+console.log("type of empName: ",typeof empName);
 
 // 2.Number data type
 let salary:number = 40000.00;
@@ -38,6 +39,9 @@ console.log("empObj: ", empObj);
 console.log("empObj.name: ", empObj.name);  
 empObj.dept = "HR";  // Allowed to change the value of existing property
 //empObj.salary = 40000;  //Error. Not allowed to add new property to the object because the object is of a specific type
+console.log("typeof empObj.name: ",typeof empObj.name);
+console.log("typeof empObj: ",typeof empObj);
+
 
 // 4.enum
 enum Color {
@@ -58,6 +62,9 @@ console.log(Color);
 Color.Red = 10;  // Allowed to change the value of existing enum member
 console.log("Color[10]: ", Color[10]);
 console.log(Color);
+console.log("typeof Color: ",typeof Color);
+console.log("typeof Red: ",typeof(Color.Red));
+
 enum fruit {
     Apple = 1,
     Banana

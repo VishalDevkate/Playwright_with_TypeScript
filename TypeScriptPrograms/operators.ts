@@ -32,7 +32,60 @@ console.log(total);  //15
 console.log(a+b); //16
 console.log(a-b); //6
 console.log(a*b); //55
-console.log(a/b); //2
+console.log(a/b); //2.2
 console.log(a%b); //1
 console.log(b**2); //25
 
+//logical operators
+let isAdult: boolean = false;
+let isCitizen: boolean = true;
+//logical and
+if(isAdult && isCitizen){
+    console.log("can vote");
+}
+else
+{
+    console.log("can not vote");
+}
+
+//logical or
+if(isAdult || isCitizen){
+    console.log("can travel in country");
+}
+else
+{
+    console.log("can not travel");
+}
+
+//comparison operators
+let p = 10;
+let q = 20;
+console.log(`p>q : ${p>q}`); 
+console.log(`p<q : ${p<q}`);
+console.log(`p>=q : ${p>=q}`);
+console.log(`p<=q : ${p<=q}`);
+console.log(`p==q : ${p==q}`);
+
+//template literals: allows you to create strings using backticks(`) e.g. multiline string
+console.log(`Hi, how are you?
+    Me: I am fine.
+    Me: thanks!`);
+
+// string interpolation: allows inserting variables or expressions directly into a string using ${}
+console.log(`is ${p} greater than ${q} : ${p>q} `);
+
+//ternary operator: alternative for if else
+let marks = 60
+let result:string = (marks>35) ? "pass": "fail"
+console.log(`result is ${result}`);
+
+//with if else
+if(marks<35){
+    console.log("result is fail");
+}else if(marks >35 && marks < 60)
+{
+    console.log("result is pass");
+}else
+{
+    console.log("result is pass with distinction")
+}            

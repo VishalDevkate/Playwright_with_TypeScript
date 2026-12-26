@@ -73,3 +73,14 @@ console.log(fruit[0]);  // Output: undefined because there is no enum member wit
 console.log(fruit[1]);  // Output: Apple
 console.log(fruit[2]);  // Output: Banana
 console.log(fruit["Apple"]);  // Output: 1
+
+//Arrays
+let subjects:String [] = ["History", "Maths", "Hindi", "Biology"];
+console.log(subjects[1]); //Maths
+
+let subjects1 = ["History", "Maths", "Hindi", "Biology"];
+console.log(subjects1[0]); //History
+
+let subjects2:Array <String> = ["History", "Maths", "Hindi", "Biology"];
+console.log(subjects2[3]); //Biology
+

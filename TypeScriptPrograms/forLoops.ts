@@ -1,4 +1,4 @@
-export {};
+export {};     //so that same variables are accesible in other classes
 
 for(let i=0; i<10; i++)
 {
@@ -6,7 +6,11 @@ for(let i=0; i<10; i++)
 }
 
 let subjects:String [] = ["History", "Maths", "Hindi", "Biology"];
-console.log(subjects[1]);
+for(let i=0; i<subjects.length; i++)
+{
+    console.log(subjects[i]);
+}
+
 for(let i of subjects)
 {
     console.log(i);
@@ -22,8 +26,13 @@ subjects.forEach(element => {
     console.log(element);
 });
 
-subjects.forEach(function(value,index)
+subjects.forEach(function(value,index)   //foreach is function
 {
  console.log(index, value);
 });
     
+subjects.forEach(function(items, index)
+{
+    console.log(items);    //only values
+    console.log(index);    //only indexes
+})

@@ -81,6 +81,12 @@ console.log(subjects[1]); //Maths
 let subjects1 = ["History", "Maths", "Hindi", "Biology"];
 console.log(subjects1[0]); //History
 
-let subjects2:Array <String> = ["History", "Maths", "Hindi", "Biology"];
+let subjects2:Array <String> = ["History", "Maths", "Hindi", "Biology"];  //Array is an interface
 console.log(subjects2[3]); //Biology
+
+console.log(subjects);
+console.log("subjects.length: ",subjects.length);
+subjects[4] = "Geography";
+console.log(subjects);
+console.log("subjects.length: ",subjects.length);
 

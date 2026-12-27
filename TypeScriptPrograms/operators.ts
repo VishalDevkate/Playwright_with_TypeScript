@@ -10,7 +10,7 @@ let str2: string = "hello";
 console.log("str1 == str2: ", str1 == str2);    //false because case sensitive
 console.log("str1 === str2: ", str1 === str2);  //false    
 
-//Arithmetic operators
+//Incremental or decremental operators
 let b = 5;
 console.log(b++); //5
 console.log(b); //6
@@ -29,6 +29,7 @@ let total = 10;
 total += 5;
 console.log(total);  //15
 
+//Arithmetic operators
 console.log(a+b); //16
 console.log(a-b); //6
 console.log(a*b); //55

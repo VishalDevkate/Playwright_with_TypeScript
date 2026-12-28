@@ -1,5 +1,22 @@
 export {};
 
+//Arrays are mutable
+let array1 = ["ABC", "PQR", "XYZ"];
+array1.push("LMN");
+console.log(array1);  //"ABC", "PQR", "XYZ",  "LMN"
+array1.push("XX", "YY", "KK");  //"ABC", "PQR", "XYZ",  "LMN", "XX", "YY", "KK"
+let lastArray1element = array1.pop()   //"ABC", "PQR", "XYZ",  "LMN", "XX", "YY"  
+console.log(`lastArray1element: ${lastArray1element}`);  //KK  ...pop returns the removed entry
+
+let firstElement = array1.shift();  //"ABC", "PQR", "XYZ",  "LMN", "XX", "YY"
+console.log(array1, `firstElement removed: ${firstElement}`);   //"PQR", "XYZ",  "LMN", "XX", "YY"   firstElement removed: "ABC"
+array1.unshift("AA");
+console.log(array1);  //'AA', 'PQR', 'XYZ', 'LMN', 'XX', 'YY'
+array1.unshift("CC", "BB");   
+console.log(array1)   //"CC", "BB", "AA", "PQR", "XYZ",  "LMN", "XX", "YY"
+console.log("array1 length: ",array1.length); //8
+
+
 //two dimentional arrays
 let arr10 = [[10,20,30], [12,13,15]];
 let arr11:number[][] = [[10,20,30], [12,13,15]];
@@ -21,7 +38,6 @@ for (let i = 0; i < arr15.length; i++) {
     console.log(arr15[i][j]);
   }
 }
-
 
 //heterogenious arrrays
 let arr1 = ["ABC", 90, true];

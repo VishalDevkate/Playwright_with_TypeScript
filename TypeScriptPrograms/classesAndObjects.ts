@@ -1,3 +1,4 @@
+export{};
 class MNGLApplicationForm
 {
     //let companyName: string = "MNGL";  //Compilation error    
@@ -94,9 +95,9 @@ const emp1 = new Employee1(101, "Vishal");
 const emp2 = new Employee1(102, "Rahul");
 
 emp1.name = "Amit";       // Allowed
-
-emp1.employeeId = 200;    // Compilation error
-
+console.log(`emp1.name : ${emp1.name}`);
+//emp1.employeeId = 200;    // Compilation error or run npx tsc --noEmit classesAndObjects.ts && npx tsx classesAndObjects.ts 
+console.log(`emp1.employeeId : ${emp1.employeeId}`);
 
 //Test automation example
 class TestConfig {
@@ -128,3 +129,61 @@ console.log(TestConfig.DEFAULT_TIMEOUT);
 console.log(test1.testId);
 console.log(test2.testId);
 
+//classes with methods
+class Employee2{
+
+    static readonly companyName: string = "ABC ltd.";
+    readonly employeeId:number;
+    employeeDept: string;
+
+    constructor(empId:number, empDept:string){
+        this.employeeId = empId;
+        this.employeeDept = empDept;
+    }
+
+    displayEmployee(){   //keyword function is not used while defining function in class
+        let employeeDept = "IT";
+        //console.log(`employeeId: ${employeeId}`);   //compilation error, need to access with this
+        console.log(`this.employeeId: ${this.employeeId}`);
+        console.log(`employeeDept: ${employeeDept}`); //IT
+        console.log(`this.employeeDept: ${this.employeeDept}`); //objects employeeDept property value at the time of calling this method
+    }
+
+    changeEmployeeDept(empDept:string){
+        this.employeeDept = empDept;
+    }
+}
+
+const emp3 = new Employee2(100, "FInance");
+console.log(emp3);
+emp3.changeEmployeeDept("Admin");
+console.log(emp3);
+emp3.displayEmployee();
+
+//making a parameter optional
+class Employee3
+{
+    empId: number;
+    empName: string;
+    empDept?: string;
+
+    constructor(empId:number, empName: string, empDept?:string)
+    {
+        if(empDept === undefined)
+        {
+            this.empId = empId;
+            this.empName = empName;
+        }
+        else
+        {
+            this.empId = empId;
+            this.empName = empName;
+            this.empDept = empDept;
+        }
+    }
+}
+
+const emp4 = new Employee3(200, "Akash");
+console.log(emp4);
+const emp5 = new Employee3(201, "Raj", "Admin");
+console.log(emp5);

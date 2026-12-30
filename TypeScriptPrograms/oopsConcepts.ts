@@ -153,3 +153,33 @@ p1.displayPaymentProcessing();
 const p2 = new CreditCard();
 p2.processPayment(400);
 p2.displayPaymentProcessing();
+
+//Encapsulation and access modifiers
+class Company{
+    private GSTNumber="GSTIN15003444141";
+    public companyAddress="20, high street";
+    protected headcount = 100;
+
+    public getGSTNumber(){
+        console.log(this.GSTNumber);
+    }
+    public setGSTNumber(newGSTNumber:string){
+        this.GSTNumber = newGSTNumber;
+    }
+}
+class Employee4 extends Company{
+    public getCompanyHeadcount(){
+        console.log(this.headcount);
+    }
+}
+const comp1 = new Company();
+//console.log(comp1.GSTNumber);  //not allowed
+comp1.getGSTNumber();
+comp1.setGSTNumber("GSTIN322525252522");
+comp1.getGSTNumber();
+
+const emp4 = new Employee4();
+emp4.getCompanyHeadcount();
+emp4.getGSTNumber();  //still old value, because earlier we updated only for comp1 object
+
+
